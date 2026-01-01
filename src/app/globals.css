@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Modern Premium Palette - Light Mode */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  
+  /* Primary Accents (Electric Blue & Purple) */
+  --primary: #3b82f6; 
+  --primary-foreground: #ffffff;
+  
+  --secondary: #8b5cf6;
+  --secondary-foreground: #ffffff;
+
+  /* Glassmorphism - Light */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Modern Premium Palette - Dark Mode (Deep Navy/Charcoal, NOT Pure Black) */
+    --background: #0f172a; /* Slate 900 */
+    --foreground: #e2e8f0; /* Slate 200 */
+
+    /* Primary Accents (Neon Blue & Purple) */
+    --primary: #60a5fa;
+    --primary-foreground: #0f172a;
+
+    --secondary: #a78bfa;
+    --secondary-foreground: #0f172a;
+    
+    /* Glassmorphism - Dark */
+    --glass-bg: rgba(30, 41, 59, 0.6); /* Slate 800 with opacity */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  selection-background-color: var(--primary);
+  selection-color: var(--primary-foreground);
+}
+
+/* Custom Utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.aurora-bg {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, rgba(139,92,246,0.05) 50%, transparent 70%);
+    filter: blur(60px);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+    animation: aurora-float 10s infinite alternate;
+}
+
+@keyframes aurora-float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(30px, -30px); }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
 }
