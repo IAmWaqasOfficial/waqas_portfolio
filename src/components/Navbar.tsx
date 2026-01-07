@@ -25,7 +25,6 @@ const Navbar = ({ onExpand, onCollapse }: { onExpand?: () => void, onCollapse?: 
         { name: "Process", href: "#process", icon: <Workflow size={20} /> },
         { name: "Skills", href: "#skills", icon: <Cpu size={20} /> },
         { name: "Projects", href: "#projects", icon: <Grid size={20} /> },
-        { name: "Experience", href: "#experience", icon: <Layers size={20} /> },
         { name: "Contact", href: "#contact", icon: <Mail size={20} /> },
     ];
 

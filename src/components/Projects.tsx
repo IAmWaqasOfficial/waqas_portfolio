@@ -5,40 +5,32 @@ import Image from "next/image";
 
 const projects = [
     {
+        title: "Uni Timetable App",
+        description: "A comprehensive university scheduling application built with Flutter & Firebase.",
+        caseStudy: "The request was to build a centralized platform for university class management. I implemented a robust role-based access control system using Firebase Auth to handle teachers and students differently. Firestore was structured to allow fast section-wise data retrieval, ensuring a smooth timetable viewing experience even with high concurrent usage.",
+        tech: ["Flutter", "Firebase Auth", "Firestore", "Provider"],
+        image: "/projects/timetable.png"
+    },
+    {
+        title: "Superstore Manager",
+        description: "An asset and advertisement management system for superstores.",
+        caseStudy: "Managing disparate store assets and ads required a real-time solution. I utilized Firebase's real-time capabilities to keep stock and ad display in perfect sync across multiple store terminals. Implemented a complex state management strategy to handle offline modifications and sync them back when online.",
+        tech: ["Flutter", "Firebase", "GetX"],
+        image: "/projects/superstore.png"
+    },
+    {
         title: "E-Commerce App",
         description: "A full-featured shopping application built for iOS and Android.",
         caseStudy: "Users needed a seamless shopping experience with real-time inventory updates. I implemented a Clean Architecture approach separating UI, Domain, and Data layers. Used Firebase Cloud Firestore for real-time syncing and Stripe for secure payments.",
         tech: ["Flutter", "Firebase", "Stripe", "Provider"],
-        github: "https://github.com/waqasirshad/ecommerce-flutter",
-        live: "https://play.google.com/store/apps/details?id=com.example.ecommerce",
         image: "/projects/ecommerce.png"
     },
     {
         title: "Social Media Platform",
         description: "A community app for connecting users with shared interests.",
         caseStudy: "The challenge was to handle high-concurrency feeds and real-time chat. I utilized optimized list rendering (ListView.builder) and Firebase Realtime Database. Implemented push notifications for instant engagement.",
-        tech: ["Flutter", "Dart", "Firebase Auth", "Cloud Functions"],
-        github: "https://github.com/waqasirshad/social-app",
-        live: "#",
+        tech: ["Flutter", "Dart", "Firebase"],
         image: "/projects/social.png"
-    },
-    {
-        title: "Task Management Tool",
-        description: "A productivity app for teams to organize workflows.",
-        caseStudy: "Designed for offline-first usage. I used Hive for local storage to ensure users can access their tasks without internet. Synced data seamlessly when back online using a custom sync engine.",
-        tech: ["Flutter", "Hive", "GetX", "SQFlite"],
-        github: "https://waqasirshad/task-manager",
-        live: "#",
-        image: "/projects/task.png"
-    },
-    {
-        title: "Chat Application",
-        description: "Real-time messaging with end-to-end encryption.",
-        caseStudy: "Privacy was the top priority. Implemented local encryption for messages. Built a robust socket-based entry system for instant message delivery and read receipts.",
-        tech: ["Flutter", "Socket.io", "Node.js", "Riverpod"],
-        github: "https://github.com/waqasirshad/chat-app",
-        live: "#",
-        image: "/projects/chat.png"
     }
 ];
 
@@ -53,7 +45,7 @@ export default function Projects() {
                         viewport={{ once: true }}
                         className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400 mb-6"
                     >
-                        Featured Case Studies
+                        Featured Projects
                     </motion.h2>
                     <motion.div
                         initial={{ opacity: 0, width: 0 }}
@@ -84,10 +76,6 @@ export default function Projects() {
                                         <h3 className="text-3xl font-bold text-gray-900 dark:text-white group-hover:text-blue-500 transition-colors">
                                             {project.title}
                                         </h3>
-                                        <div className="flex gap-4 md:hidden">
-                                            <a href={project.github} className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"><Github size={20} /></a>
-                                            <a href={project.live} className="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"><ExternalLink size={20} /></a>
-                                        </div>
                                     </div>
 
                                     <div className="mb-6">
@@ -109,12 +97,7 @@ export default function Projects() {
                                     </div>
 
                                     <div className="hidden md:flex gap-6">
-                                        <a href={project.github} className="flex items-center gap-2 text-gray-600 dark:text-gray-400 font-bold hover:text-gray-900 dark:hover:text-white transition-colors">
-                                            <Github size={20} /> View Source
-                                        </a>
-                                        <a href={project.live} className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
-                                            <ExternalLink size={20} /> Live Demo
-                                        </a>
+
                                     </div>
                                 </div>
 

@@ -46,25 +46,16 @@ export default function Contact() {
                                     </div>
                                 </a>
 
-                                <a href="https://github.com" target="_blank" className="flex items-center space-x-6 group">
+                                <a href="https://github.com/IAmWaqasOfficial" target="_blank" className="flex items-center space-x-6 group">
                                     <div className="w-14 h-14 bg-gray-50 dark:bg-white/5 rounded-2xl flex items-center justify-center text-gray-700 dark:text-gray-300 group-hover:scale-110 transition-transform duration-300">
                                         <Github size={28} />
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">GitHub</p>
-                                        <span className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors">github.com/waqasirshad</span>
+                                        <span className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors">IAmWaqasOfficial</span>
                                     </div>
                                 </a>
 
-                                <a href="https://linkedin.com" target="_blank" className="flex items-center space-x-6 group">
-                                    <div className="w-14 h-14 bg-blue-50 dark:bg-blue-900/10 rounded-2xl flex items-center justify-center text-blue-700 dark:text-blue-400 group-hover:scale-110 transition-transform duration-300">
-                                        <Linkedin size={28} />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">LinkedIn</p>
-                                        <span className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors">linkedin.com/in/waqasirshad</span>
-                                    </div>
-                                </a>
                             </div>
                         </div>
                     </motion.div>
@@ -77,13 +68,27 @@ export default function Contact() {
                         transition={{ duration: 0.6 }}
                         className="glass p-10 rounded-3xl border border-gray-200 dark:border-white/10 shadow-2xl shadow-blue-500/5"
                     >
-                        <form className="space-y-6">
+                        <form
+                            className="space-y-6"
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                const form = e.target as HTMLFormElement;
+                                const subject = (form.elements.namedItem('subject') as HTMLInputElement).value;
+                                const message = (form.elements.namedItem('message') as HTMLTextAreaElement).value;
+                                const name = (form.elements.namedItem('name') as HTMLInputElement).value;
+
+                                const body = `Name: ${name}%0A%0A${message}`;
+                                window.location.href = `mailto:chwaqas1918@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                            }}
+                        >
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
                                     <label htmlFor="name" className="text-sm font-medium text-gray-700 dark:text-gray-300 ml-1">Name</label>
                                     <input
                                         type="text"
                                         id="name"
+                                        name="name"
+                                        required
                                         className="w-full px-6 py-4 rounded-xl bg-gray-50/50 dark:bg-neutral-900/50 border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600"
                                         placeholder="Your Name"
                                     />
@@ -93,6 +98,8 @@ export default function Contact() {
                                     <input
                                         type="email"
                                         id="email"
+                                        name="email"
+                                        required
                                         className="w-full px-6 py-4 rounded-xl bg-gray-50/50 dark:bg-neutral-900/50 border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600"
                                         placeholder="john@example.com"
                                     />
@@ -104,6 +111,8 @@ export default function Contact() {
                                 <input
                                     type="text"
                                     id="subject"
+                                    name="subject"
+                                    required
                                     className="w-full px-6 py-4 rounded-xl bg-gray-50/50 dark:bg-neutral-900/50 border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600"
                                     placeholder="Project Inquiry"
                                 />
@@ -113,7 +122,9 @@ export default function Contact() {
                                 <label htmlFor="message" className="text-sm font-medium text-gray-700 dark:text-gray-300 ml-1">Message</label>
                                 <textarea
                                     id="message"
+                                    name="message"
                                     rows={4}
+                                    required
                                     className="w-full px-6 py-4 rounded-xl bg-gray-50/50 dark:bg-neutral-900/50 border border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-blue-500 outline-none transition-all resize-none placeholder:text-gray-400 dark:placeholder:text-gray-600"
                                     placeholder="Tell me about your project..."
                                 ></textarea>
@@ -129,6 +140,6 @@ export default function Contact() {
                     </motion.div>
                 </div>
             </div>
-        </section>
+        </section >
     );
 }
